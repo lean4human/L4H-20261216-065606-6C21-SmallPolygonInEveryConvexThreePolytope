@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every 3-polytope",
+      "id": "hull",
+      "lean_fragment": "dim778 S = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a face",
+      "id": "face",
+      "lean_fragment": "∃ T ∈ faces778 S 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "triangle, a quadrilateral, or a pentagon",
+      "id": "range",
+      "lean_fragment": "3 ≤ f778 T 0 ∧ f778 T 0 ≤ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
+  "reading": {
+    "en": {
+      "contribution": "The result gives a short list of polygon types that works in every dimension from three onward.",
+      "credit": "Kalai’s Garden entry records this classical consequence of Euler’s formula. The attribution identifies the source of the discussion.",
+      "motivation": "If every face had at least six sides, counting incidences would contradict Euler’s formula.",
+      "statement": "Every convex three-polytope has a two-dimensional face with three, four or five vertices.",
+      "title": "A small polygon on every convex three-polytope"
+    },
+    "zh": {
+      "contribution": "这个结论给出一份简短的多边形列表，从三维起每一维都适用。",
+      "credit": "Kalai 的问题页记录了欧拉公式的这一经典推论。署名指讨论出处。",
+      "motivation": "如果每个面至少有六条边，对关联关系计数就会与欧拉公式矛盾。",
+      "statement": "每个凸三维多胞体都有一个顶点数为三、四或五的二维面。",
+      "title": "每个凸三维多胞体都有小多边形面"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065606-6C21-SmallPolygonInEveryConvexThreePolytope",
+  "review_scope": {
+    "boundary_cases": "A dodecahedron attains the upper limit.",
+    "correspondence": {
+      "conclusion": "There is at least one small polygon.",
+      "correspondence": "All integer sizes between three and five are precisely the three listed types.",
+      "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. The zero-faces of a polygon are its vertices.",
+      "hypotheses": "Only full dimension is required.",
+      "reviewer": "site-review-17lAqMVL-T3ZwAhSyO9aqVZcKVepJegkKCgyjnMOFVo",
+      "scope": "The claim concerns a single polytope.",
+      "source_statement": "Every convex three-polytope has a two-dimensional face with three, four or five vertices."
+    },
+    "dependencies": "No regularity assumption.",
+    "domains": "Real three-space.",
+    "nonvacuity": "The tetrahedron has triangles.",
+    "preparer": "site-publication-b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
+    "reviewer": "site-review-17lAqMVL-T3ZwAhSyO9aqVZcKVepJegkKCgyjnMOFVo",
+    "source_sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c",
+    "target_digest": "f734969b5c77f04a1c288bd64bd543d00dbc4cc7accc3515c2821e576f0dcbd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gil Kalai"
+    ],
+    "locator": "Open Problem Garden, node 778, discussion 1, Euler consequence",
+    "path": "README.md",
+    "prior_credit": "Kalai’s Garden entry records this classical consequence of Euler’s formula. The attribution identifies the source of the discussion.",
+    "revision": "b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
+    "sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c"
+  },
+  "source_digest": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c",
+  "sources": {
+    "README.md": {
+      "sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs\nimport Mathlib.LinearAlgebra.Dimension.Finrank\n\nabbrev Pt778 (d : ℕ) := Fin d → ℝ\n\nnoncomputable def dim778 {d : ℕ} (S : Finset (Pt778 d)) : ℕ :=\n  Module.finrank ℝ (vectorSpan ℝ (S : Set (Pt778 d)))\n\ndef supporting778 {d : ℕ} (S T : Finset (Pt778 d)) : Prop :=\n  T.Nonempty ∧ ∃ L : Pt778 d →ₗ[ℝ] ℝ, ∃ a : ℝ,\n    (∀ x ∈ S, L x ≤ a) ∧ ∀ x ∈ S, (x ∈ T ↔ L x = a)\n\nnoncomputable def faces778 {d : ℕ} (S : Finset (Pt778 d)) (k : ℕ) :\n    Finset (Finset (Pt778 d)) := by\n  classical\n  exact S.powerset.filter fun T => supporting778 S T ∧ dim778 T = k\n\nnoncomputable def f778 {d : ℕ} (S : Finset (Pt778 d)) (k : ℕ) : ℕ :=\n  (faces778 S k).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset (Pt778 3), dim778 S = 3 →\n    ∃ T ∈ faces778 S 2, 3 ≤ f778 T 0 ∧ f778 T 0 ≤ 5",
+    "state": "preparing",
+    "target_digest": "f734969b5c77f04a1c288bd64bd543d00dbc4cc7accc3515c2821e576f0dcbd3"
+  },
+  "target_id": "proposition"
+}
