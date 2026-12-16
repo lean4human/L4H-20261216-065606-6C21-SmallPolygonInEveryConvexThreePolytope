@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "clause": "hull",
+      "conclusion": "Full affine dimension of the finite generating set is exactly full affine dimension of its convex hull. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. Full affine dimension of the finite generating set is exactly full affine dimension of its convex hull.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. Full affine dimension of the finite generating set is exactly full affine dimension of its convex hull.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. Full affine dimension of the finite generating set is exactly full affine dimension of its convex hull.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "clause": "face",
+      "conclusion": "The supporting set picks out precisely a nonempty exposed face of the prescribed affine dimension. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. The supporting set picks out precisely a nonempty exposed face of the prescribed affine dimension.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. The supporting set picks out precisely a nonempty exposed face of the prescribed affine dimension.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. The supporting set picks out precisely a nonempty exposed face of the prescribed affine dimension.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "clause": "range",
+      "conclusion": "The inclusive vertex-count interval from three through five encodes the three named polygon types. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "definitions": "Supporting hyperplanes identify the exposed generating subsets of the finite convex hull. The inclusive vertex-count interval from three through five encodes the three named polygon types.",
+      "dependencies": "Faces of faces remain faces, and supporting subsets represent the nonempty polytope face poset. In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges.",
+      "hypotheses": "The finite nonempty hull has the announced ambient dimension. Any additional simplicity or exclusion premise is part of the target's scope. The inclusive vertex-count interval from three through five encodes the three named polygon types.",
+      "nonvacuity": "Finite convex hulls of simplices and regular cubes provide actual members of the admitted class. The triangular case is realized by a tetrahedron, the quadrilateral case by a cube, and the pentagonal case alone by a regular dodecahedron.",
+      "quantifiers": "The dimensional and threshold variables range over naturals, with the original order of quantification preserved. The inclusive vertex-count interval from three through five encodes the three named polygon types.",
+      "scope_and_credit": "The clause is located in the fixed Garden edition. The inventory distinguishes Kalai's initial claims and the later cited results according to their domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c395b412dee6e928a1967fddf4798975bda920bfe8797e00e3d14b17f2d31683",
+  "repository": "lean4human/L4H-20261216-065606-6C21-SmallPolygonInEveryConvexThreePolytope",
+  "reviewer_operation": "site-review-17lAqMVL-T3ZwAhSyO9aqVZcKVepJegkKCgyjnMOFVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In dimension three the Euler equation and vertex degrees at least three force some face to have fewer than six edges. A polygon has the same number of vertices and edges. The Lean target covers the assigned passage with its dimensional and combinatorial scope accounted for.",
+  "source_digest": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c",
+  "target_id": "proposition"
+}
