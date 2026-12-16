@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f734969b5c77f04a1c288bd64bd543d00dbc4cc7accc3515c2821e576f0dcbd3",
-      "source": {
-        "revision": "b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
-        "path": "README.md",
-        "sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c",
-        "authors": [
-          "Gil Kalai"
-        ],
-        "locator": "Open Problem Garden, node 778, discussion 1, Euler consequence",
-        "prior_credit": "Kalai’s Garden entry records this classical consequence of Euler’s formula. The attribution identifies the source of the discussion."
-      },
       "reading": {
         "en": {
           "statement": "Every convex three-polytope has a two-dimensional face with three, four or five vertices.",
@@ -35,7 +23,43 @@
           "title": "每个凸三维多胞体都有小多边形面",
           "value": "这个结论给出一份简短的多边形列表，从三维起每一维都适用。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A dodecahedron attains the upper limit.",
+        "correspondence": {
+          "conclusion": "There is at least one small polygon.",
+          "correspondence": "All integer sizes between three and five are precisely the three listed types.",
+          "definitions": "Every face of a finite real convex hull is exposed. Its trace consists of all generators on a supporting hyperplane and spans the face by convex combinations. Traces preserve and reflect inclusion, even with redundant generators. The span of differences gives affine dimension. The zero functional includes the whole polytope. The zero-faces of a polygon are its vertices.",
+          "hypotheses": "Only full dimension is required.",
+          "reviewer": "site-review-17lAqMVL-T3ZwAhSyO9aqVZcKVepJegkKCgyjnMOFVo",
+          "scope": "The claim concerns a single polytope.",
+          "source_statement": "Every convex three-polytope has a two-dimensional face with three, four or five vertices."
+        },
+        "dependencies": "No regularity assumption.",
+        "domains": "Real three-space.",
+        "evidence": {
+          "audit_sha256": "f8d3a707c0ba77805eaaad7bf43396b1e46b5016cb130f5f66cb3f8aadf23c16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c395b412dee6e928a1967fddf4798975bda920bfe8797e00e3d14b17f2d31683"
+        },
+        "nonvacuity": "The tetrahedron has triangles.",
+        "preparer": "site-publication-b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
+        "reviewer": "site-review-17lAqMVL-T3ZwAhSyO9aqVZcKVepJegkKCgyjnMOFVo",
+        "source_sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c",
+        "target_digest": "f734969b5c77f04a1c288bd64bd543d00dbc4cc7accc3515c2821e576f0dcbd3"
+      },
+      "source": {
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "Open Problem Garden, node 778, discussion 1, Euler consequence",
+        "path": "README.md",
+        "prior_credit": "Kalai’s Garden entry records this classical consequence of Euler’s formula. The attribution identifies the source of the discussion.",
+        "revision": "b4b023e1aeb8be8afb6f4902f94f52ec5ba8766d",
+        "sha256": "4275669207d7be5f3abca2cd077ef8faa112218ba34db2975d1a91abe20f2a6c"
+      },
+      "state": "ready",
+      "target_digest": "f734969b5c77f04a1c288bd64bd543d00dbc4cc7accc3515c2821e576f0dcbd3"
     }
   }
 }
